@@ -1,0 +1,374 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #06111f;
+  color: #eef2ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 360px;
+  width: 360px;
+  color: #edf2ff;
+  background: linear-gradient(180deg, #09131f 0%, #04101a 100%);
+}
+
+.popup-shell {
+  padding: 16px;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: #a0b0ff;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.card {
+  margin-bottom: 14px;
+  background: rgba(12, 17, 29, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+
+.card-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.status-row {
+  display: grid;
+  gap: 12px;
+}
+
+.label {
+  font-size: 0.72rem;
+  color: #8da0ff;
+  margin-bottom: 6px;
+}
+
+.value {
+  font-size: 0.95rem;
+  color: #f6f8ff;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d0d9ff;
+  font-weight: 700;
+}
+
+.pill-enabled {
+  background: rgba(88, 217, 149, 0.18);
+  color: #b8ffdb;
+}
+
+.pill-disabled {
+  background: rgba(255, 110, 110, 0.18);
+  color: #ffc9c9;
+}
+
+.control-row,
+.toggle-item,
+.utility-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.control-label,
+.toggle-label {
+  font-size: 0.9rem;
+  color: #e4e9ff;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 54px;
+  height: 30px;
+}
+
+.switch.small {
+  width: 44px;
+  height: 24px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: 180ms ease;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f8fbff;
+  transition: 180ms ease;
+}
+
+.switch.small .slider::before {
+  width: 16px;
+  height: 16px;
+  top: 4px;
+}
+
+.switch input:checked + .slider {
+  background: rgba(113, 196, 255, 0.28);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+.switch.small input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+.slider-row {
+  gap: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.slider-row label {
+  font-size: 0.78rem;
+  color: #9cb2ff;
+}
+
+.slider-row input[type='range'] {
+  flex: 1 1 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.slider-value {
+  min-width: 50px;
+  text-align: right;
+  font-size: 0.85rem;
+  color: #d4e0ff;
+}
+
+.site-card .domain-quick {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+
+.site-card button,
+.utility-card button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  color: #f1f5ff;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+  width: 100%;
+}
+
+.site-card button:hover,
+.utility-card button:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.domain-lists {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.domain-list {
+  min-height: 72px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 10px;
+  overflow: auto;
+  font-size: 0.82rem;
+}
+
+.list-title {
+  margin: 0 0 8px 0;
+  color: #a7b6ff;
+  font-size: 0.8rem;
+}
+
+.domain-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.domain-item button {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+}
+
+.log-card {
+  max-height: 220px;
+  overflow: hidden;
+}
+
+.log-list {
+  max-height: 170px;
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.log-record {
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.log-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: #9bb1ff;
+  margin-bottom: 6px;
+}
+
+.log-text {
+  font-size: 0.82rem;
+  color: #f0f5ff;
+  line-height: 1.35;
+}
+
+.toast-message {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  background: rgba(14, 19, 34, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #eef4ff;
+  padding: 10px 16px;
+  border-radius: 14px;
+  transition: transform 220ms ease, opacity 220ms ease;
+  z-index: 9999;
+}
+
+.toast-message.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+body.light {
+  background: #f2f5ff;
+  color: #141b30;
+}
+
+body.light .card,
+body.light .popup-shell {
+  background: rgba(255, 255, 255, 0.92);
+  color: #141b30;
+  border-color: rgba(22, 37, 66, 0.12);
+}
+
+body.light .theme-toggle {
+  background: rgba(20, 30, 58, 0.08);
+}
+
+body.light .pill {
+  background: rgba(15, 23, 42, 0.12);
+  color: #1f2937;
+}
+
+body.light .pill-enabled {
+  background: rgba(16, 185, 129, 0.16);
+  color: #065f46;
+}
+
+body.light .pill-disabled {
+  background: rgba(239, 68, 68, 0.16);
+  color: #7f1d1d;
+}
+
+body.light .site-card button,
+body.light .utility-card button {
+  background: rgba(15, 23, 42, 0.08);
+  color: #111827;
+}
+
+body.light .domain-list,
+body.light .log-record {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+body.light .log-meta {
+  color: #4b5563;
+}

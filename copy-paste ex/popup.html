@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session Sentinel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <div>
+        <p class="brand">Session Sentinel</p>
+        <p class="subtitle">Tab switch defense · copy/paste restore · overlay control</p>
+      </div>
+      <div class="theme-toggle" id="themeToggle" role="button" title="Switch theme">🌙</div>
+    </header>
+
+    <section class="card status-card">
+      <div class="card-title">Protection status</div>
+      <div class="status-row">
+        <div>
+          <div class="label">Current site</div>
+          <div class="value" id="currentDomain">—</div>
+        </div>
+        <div>
+          <div class="label">Active</div>
+          <div class="pill" id="statusBadge">Loading</div>
+        </div>
+      </div>
+      <div class="control-row">
+        <label class="switch">
+          <input type="checkbox" id="enableSwitch" />
+          <span class="slider"></span>
+        </label>
+        <span class="control-label">Master enable</span>
+      </div>
+    </section>
+
+    <section class="card toggle-card">
+      <div class="card-title">Feature toggles</div>
+      <div class="toggle-item">
+        <label class="toggle-label" for="antiFocusSwitch">Anti focus / visibility</label>
+        <label class="switch small">
+          <input type="checkbox" id="antiFocusSwitch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-item">
+        <label class="toggle-label" for="copyPasteSwitch">Copy / paste / select unlock</label>
+        <label class="switch small">
+          <input type="checkbox" id="copyPasteSwitch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-item">
+        <label class="toggle-label" for="overlaySwitch">Transparent overlay mode</label>
+        <label class="switch small">
+          <input type="checkbox" id="overlaySwitch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="slider-row">
+        <label for="overlayOpacity">Overlay opacity</label>
+        <input type="range" id="overlayOpacity" min="0.05" max="0.85" step="0.05" />
+        <div class="slider-value" id="opacityValue">35%</div>
+      </div>
+    </section>
+
+    <section class="card site-card">
+      <div class="card-title">Domain controls</div>
+      <div class="domain-quick">
+        <button type="button" id="whitelistButton">Whitelist site</button>
+        <button type="button" id="blacklistButton">Blacklist site</button>
+        <button type="button" id="autoEnableButton">Auto-enable site</button>
+      </div>
+      <div class="domain-lists">
+        <div>
+          <p class="list-title">Whitelist</p>
+          <div id="whitelistContainer" class="domain-list"></div>
+        </div>
+        <div>
+          <p class="list-title">Blacklist</p>
+          <div id="blacklistContainer" class="domain-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card utility-card">
+      <div class="card-title">Tools</div>
+      <div class="utility-row">
+        <button type="button" id="exportButton">Export settings</button>
+        <button type="button" id="importButton">Import settings</button>
+        <input type="file" id="importFile" accept="application/json" hidden />
+      </div>
+      <div class="utility-row">
+        <button type="button" id="refreshLogsButton">Refresh logs</button>
+      </div>
+    </section>
+
+    <section class="card log-card">
+      <div class="card-title">Session logs</div>
+      <div id="logContainer" class="log-list">No logs available.</div>
+    </section>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

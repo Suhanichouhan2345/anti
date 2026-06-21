@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Assistant Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <img src="icons/icon48.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+      <h1>AI Coding Interview Assistant</h1>
+    </header>
+    
+    <main class="popup-content">
+      <div class="input-group">
+        <label for="api-key">Gemini API Key</label>
+        <div class="password-wrapper">
+          <input type="password" id="api-key" placeholder="Enter your Gemini API Key..." />
+          <button type="button" id="toggle-key-visibility" title="Show/Hide">👁️</button>
+        </div>
+        <p class="help-text">Get an API key from Google AI Studio (free tier available).</p>
+      </div>
+
+      <div class="input-group">
+        <label for="ai-model">Preferred AI Model</label>
+        <select id="ai-model">
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fastest & Free)</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro (Highly Intelligent)</option>
+        </select>
+      </div>
+
+      <div class="popup-actions-card">
+        <h3>Quick Controls</h3>
+        <div class="popup-action-row">
+          <button type="button" id="popup-scan-btn" class="btn btn-action-scan">Scan Page</button>
+          <button type="button" id="popup-fix-btn" class="btn btn-action-fix">Fix Code</button>
+        </div>
+      </div>
+
+      <div class="shortcuts-card">
+        <h3>Keyboard Shortcuts</h3>
+        <ul class="shortcuts-list">
+          <li><span>Scan Page:</span> <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></li>
+          <li><span>Fix Code:</span> <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></li>
+          <li><span>Show/Hide Overlay:</span> <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd></li>
+        </ul>
+      </div>
+
+      <button type="button" id="save-settings" class="btn btn-primary">Save Configuration</button>
+      <div id="status-message" class="status-msg hidden"></div>
+    </main>
+
+    <footer class="popup-footer">
+      <p>AI Coding Assistant v1.0. Use responsibly.</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
